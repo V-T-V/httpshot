@@ -1,0 +1,1554 @@
+/* ============================================================
+   HttpShot - Modern VS Code Extension Styles
+   ============================================================ */
+
+/* VSCode-like Theme Variables */
+:root {
+  /* Colors from VSCode */
+  --vscode-font-family: var(--vscode-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif);
+  --vscode-font-size: var(--vscode-font-size, 13px);
+
+  --vscode-editor-background: var(--vscode-editor-background, #1e1e1e);
+  --vscode-editor-foreground: var(--vscode-editor-foreground, #d4d4d4);
+
+  --vscode-sideBar-background: var(--vscode-sideBar-background, #252526);
+  --vscode-sideBar-foreground: var(--vscode-sideBar-foreground, #cccccc);
+
+  --vscode-input-background: var(--vscode-input-background, #3c3c3c);
+  --vscode-input-foreground: var(--vscode-input-foreground, #cccccc);
+  --vscode-input-border: var(--vscode-input-border, #3c3c3c);
+  --vscode-input-placeholderForeground: var(--vscode-input-placeholderForeground, #858585);
+
+  --vscode-button-background: var(--vscode-button-background, #0e639c);
+  --vscode-button-foreground: var(--vscode-button-foreground, #ffffff);
+  --vscode-button-hoverBackground: var(--vscode-button-hoverBackground, #1177bb);
+
+  --vscode-button-secondaryBackground: var(--vscode-button-secondaryBackground, #3c3c3c);
+  --vscode-button-secondaryForeground: var(--vscode-button-secondaryForeground, #cccccc);
+  --vscode-button-secondaryHoverBackground: var(--vscode-button-secondaryHoverBackground, #4c4c4c);
+
+  --vscode-foreground: var(--vscode-foreground, #cccccc);
+  --vscode-background: var(--vscode-background, #1e1e1e);
+
+  --vscode-border-color: var(--vscode-widget-border, #454545);
+
+  --vscode-list-activeSelectionBackground: var(--vscode-list-activeSelectionBackground, #094771);
+  --vscode-list-activeSelectionForeground: var(--vscode-list-activeSelectionForeground, #ffffff);
+  --vscode-list-hoverBackground: var(--vscode-list-hoverBackground, #2a2d2e);
+
+  --vscode-textLink-foreground: var(--vscode-textLink-foreground, #3794ff);
+
+  /* Custom HttpShot Theme Colors */
+  --hs-primary: #007acc;
+  --hs-primary-hover: #1177bb;
+  --hs-primary-light: rgba(0, 122, 204, 0.15);
+  --hs-success: #4ec9b0;
+  --hs-success-bg: rgba(78, 201, 176, 0.15);
+  --hs-warning: #dcdcaa;
+  --hs-warning-bg: rgba(220, 220, 170, 0.15);
+  --hs-error: #f14c4c;
+  --hs-error-bg: rgba(241, 76, 76, 0.15);
+  --hs-info: #75beff;
+  --hs-info-bg: rgba(117, 190, 255, 0.15);
+
+  /* Method Colors */
+  --hs-method-get: #61affe;
+  --hs-method-post: #49cc90;
+  --hs-method-put: #fca130;
+  --hs-method-patch: #e2cc5d;
+  --hs-method-delete: #f93e3e;
+  --hs-method-head: #9013fe;
+  --hs-method-options: #0d6efd;
+  --hs-method-default: #888;
+
+  /* Status Colors */
+  --hs-status-2xx: #4ec9b0;
+  --hs-status-3xx: #dcdcaa;
+  --hs-status-4xx: #f14c4c;
+  --hs-status-5xx: #ff6b6b;
+
+  /* Surface Colors */
+  --hs-surface-1: rgba(255, 255, 255, 0.05);
+  --hs-surface-2: rgba(255, 255, 255, 0.08);
+  --hs-surface-3: rgba(255, 255, 255, 0.12);
+
+  /* Border Colors */
+  --hs-border-subtle: rgba(255, 255, 255, 0.08);
+  --hs-border-default: rgba(255, 255, 255, 0.12);
+  --hs-border-strong: rgba(255, 255, 255, 0.2);
+
+  /* Shadows */
+  --hs-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --hs-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.25);
+  --hs-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================================
+   Reset and Base Styles
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  color: var(--vscode-editor-foreground, #d4d4d4);
+  background-color: var(--vscode-editor-background, #1e1e1e);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure all text elements inherit the VSCode foreground color for dark mode */
+body,
+input,
+textarea,
+select,
+button,
+span,
+div,
+p,
+h1, h2, h3, h4, h5, h6,
+label,
+legend,
+td,
+th,
+li,
+a {
+  color: var(--vscode-editor-foreground, #d4d4d4);
+}
+
+/* Preserve status indicator colors */
+.text-red-500,
+.text-green-500,
+.text-yellow-500,
+.text-blue-500,
+.text-purple-500,
+.text-indigo-500,
+.text-pink-500,
+.text-orange-500,
+.text-cyan-500,
+.hs-method-get,
+.hs-method-post,
+.hs-method-put,
+.hs-method-patch,
+.hs-method-delete,
+.hs-method-head,
+.hs-method-options {
+  /* These keep their specific colors for status indicators */
+}
+
+/* ============================================================
+   Typography
+   ============================================================ */
+
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+
+.font-light { font-weight: 300; }
+.font-normal { font-weight: 400; }
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+
+.font-mono {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, "Courier New", monospace;
+}
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.capitalize { text-transform: capitalize; }
+.uppercase { text-transform: uppercase; }
+.lowercase { text-transform: lowercase; }
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  transition: all 150ms ease;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Primary Button */
+.hs-btn-primary {
+  background-color: var(--hs-primary);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  box-shadow: var(--hs-shadow-sm);
+}
+
+.hs-btn-primary:hover:not(:disabled) {
+  background-color: var(--hs-primary-hover);
+  box-shadow: var(--hs-shadow-md);
+}
+
+.hs-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* Secondary Button */
+.hs-btn-secondary {
+  background-color: var(--vscode-button-secondaryBackground, #3c3c3c);
+  color: var(--vscode-button-secondaryForeground, #cccccc);
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  border: 1px solid var(--hs-border-subtle);
+}
+
+.hs-btn-secondary:hover:not(:disabled) {
+  background-color: var(--vscode-button-secondaryHoverBackground, #4c4c4c);
+  border-color: var(--hs-border-default);
+}
+
+/* Ghost Button */
+.hs-btn-ghost {
+  background-color: transparent;
+  color: var(--vscode-foreground, #cccccc);
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+}
+
+.hs-btn-ghost:hover:not(:disabled) {
+  background-color: var(--hs-surface-2);
+}
+
+/* Icon Button */
+.hs-btn-icon {
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  background-color: transparent;
+  color: var(--vscode-foreground, #cccccc);
+  opacity: 0.7;
+}
+
+.hs-btn-icon:hover:not(:disabled) {
+  opacity: 1;
+  background-color: var(--hs-surface-2);
+}
+
+/* ============================================================
+   Form Elements
+   ============================================================ */
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--vscode-input-foreground, #cccccc);
+  background-color: var(--vscode-input-background, #3c3c3c);
+  border: 1px solid var(--hs-border-default);
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  transition: all 150ms ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--hs-primary);
+  box-shadow: 0 0 0 2px var(--hs-primary-light);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--vscode-input-placeholderForeground, #858585);
+}
+
+/* Select */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23cccccc' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2rem;
+  cursor: pointer;
+}
+
+select option {
+  background-color: #3c3c3c;
+  color: #cccccc;
+}
+
+/* Checkbox */
+input[type="checkbox"] {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--hs-border-default);
+  border-radius: 0.25rem;
+  background-color: var(--vscode-input-background, #3c3c3c);
+  cursor: pointer;
+  position: relative;
+  transition: all 150ms ease;
+}
+
+input[type="checkbox"]:hover {
+  border-color: var(--hs-primary);
+}
+
+input[type="checkbox"]:checked {
+  background-color: var(--hs-primary);
+  border-color: var(--hs-primary);
+}
+
+input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 0.28rem;
+  top: 0.05rem;
+  width: 0.2rem;
+  height: 0.5rem;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+input[type="checkbox"]:focus-visible {
+  box-shadow: 0 0 0 2px var(--hs-primary-light);
+}
+
+/* Radio */
+input[type="radio"] {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--hs-border-default);
+  border-radius: 50%;
+  background-color: var(--vscode-input-background, #3c3c3c);
+  cursor: pointer;
+  position: relative;
+  transition: all 150ms ease;
+}
+
+input[type="radio"]:hover {
+  border-color: var(--hs-primary);
+}
+
+input[type="radio"]:checked {
+  border-color: var(--hs-primary);
+}
+
+input[type="radio"]:checked::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--hs-primary);
+}
+
+/* ============================================================
+   Layout Utilities
+   ============================================================ */
+
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.flex-col { flex-direction: column; }
+.flex-row { flex-direction: row; }
+.flex-wrap { flex-wrap: wrap; }
+.flex-1 { flex: 1 1 0%; }
+.flex-shrink-0 { flex-shrink: 0; }
+.flex-grow-0 { flex-grow: 0; }
+.flex-grow-1 { flex-grow: 1; }
+
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.items-stretch { align-items: stretch; }
+
+.justify-center { justify-content: center; }
+.justify-start { justify-content: flex-start; }
+.justify-end { justify-content: flex-end; }
+.justify-between { justify-content: space-between; }
+
+.gap-1 { gap: 0.25rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+
+.space-y-1 > * + * { margin-top: 0.25rem; }
+.space-y-2 > * + * { margin-top: 0.5rem; }
+.space-y-3 > * + * { margin-top: 0.75rem; }
+.space-y-4 > * + * { margin-top: 1rem; }
+
+.space-x-2 > * + * { margin-left: 0.5rem; }
+
+/* ============================================================
+   Spacing Utilities
+   ============================================================ */
+
+.p-0 { padding: 0; }
+.p-1 { padding: 0.25rem; }
+.p-2 { padding: 0.5rem; }
+.p-3 { padding: 0.75rem; }
+.p-4 { padding: 1rem; }
+
+.px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+
+.pt-1 { padding-top: 0.25rem; }
+.pt-2 { padding-top: 0.5rem; }
+.pb-2 { padding-bottom: 0.5rem; }
+.pb-4 { padding-bottom: 1rem; }
+
+.pl-2 { padding-left: 0.5rem; }
+.pl-3 { padding-left: 0.75rem; }
+.pl-4 { padding-left: 1rem; }
+.pl-6 { padding-left: 1.5rem; }
+
+.m-0 { margin: 0; }
+.m-2 { margin: 0.5rem; }
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-4 { margin-top: 1rem; }
+.ml-2 { margin-left: 0.5rem; }
+.ml-4 { margin-left: 1rem; }
+.mr-1 { margin-right: 0.25rem; }
+.mr-2 { margin-right: 0.5rem; }
+
+/* ============================================================
+   Size Utilities
+   ============================================================ */
+
+.h-full { height: 100%; }
+.h-1\/2 { height: 50%; }
+.h-4 { height: 1rem; }
+.h-6 { height: 1.5rem; }
+.h-8 { height: 2rem; }
+.h-10 { height: 2.5rem; }
+
+.w-full { width: 100%; }
+.w-4 { width: 1rem; }
+.w-10 { width: 2.5rem; }
+.w-40 { width: 10rem; }
+.w-60 { width: 15rem; }
+.w-auto { width: auto; }
+
+.min-w-0 { min-width: 0; }
+.min-h-0 { min-height: 0; }
+.max-w-full { max-width: 100%; }
+
+/* ============================================================
+   Border & Radius Utilities
+   ============================================================ */
+
+.border { border: 1px solid var(--hs-border-default); }
+.border-0 { border: none; }
+.border-b { border-bottom: 1px solid var(--hs-border-subtle); }
+.border-t { border-top: 1px solid var(--hs-border-subtle); }
+.border-r { border-right: 1px solid var(--hs-border-subtle); }
+
+.border-2 { border-width: 2px; }
+
+.rounded { border-radius: 0.375rem; }
+.rounded-sm { border-radius: 0.25rem; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-full { border-radius: 9999px; }
+
+/* ============================================================
+   Display Utilities
+   ============================================================ */
+
+.block { display: block; }
+.inline { display: inline; }
+.inline-block { display: inline-block; }
+.hidden { display: none; }
+
+/* ============================================================
+   Overflow Utilities
+   ============================================================ */
+
+.overflow-auto { overflow: auto; }
+.overflow-hidden { overflow: hidden; }
+.overflow-x-auto { overflow-x: auto; }
+.overflow-y-auto { overflow-y: auto; }
+
+/* ============================================================
+   Position Utilities
+   ============================================================ */
+
+.relative { position: relative; }
+.absolute { position: absolute; }
+.fixed { position: fixed; }
+.inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+
+.z-10 { z-index: 10; }
+.z-20 { z-index: 20; }
+.z-50 { z-index: 50; }
+
+/* ============================================================
+   Cursor Utilities
+   ============================================================ */
+
+.cursor-pointer { cursor: pointer; }
+.cursor-not-allowed { cursor: not-allowed; }
+.cursor-default { cursor: default; }
+
+/* ============================================================
+   Opacity Utilities
+   ============================================================ */
+
+.opacity-0 { opacity: 0; }
+.opacity-50 { opacity: 0.5; }
+.opacity-70 { opacity: 0.7; }
+.opacity-100 { opacity: 1; }
+
+/* ============================================================
+   Background Utilities
+   ============================================================ */
+
+.bg-transparent { background-color: transparent; }
+
+.hover\:bg-\[var\(--vscode-list-hoverBackground\)\]:hover {
+  background-color: var(--vscode-list-hoverBackground, #2a2d2e);
+}
+
+.hover\:bg-red-500\/10:hover {
+  background-color: var(--hs-error-bg);
+}
+
+.hover\:bg-blue-500\/10:hover {
+  background-color: var(--hs-info-bg);
+}
+
+.hover\:opacity-100:hover {
+  opacity: 1;
+}
+
+/* ============================================================
+   Other Utilities
+   ============================================================ */
+
+.resize-none { resize: none; }
+
+.focus\:outline-none:focus {
+  outline: none;
+}
+
+.disabled\:opacity-50:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.whitespace-pre-wrap { white-space: pre-wrap; }
+.whitespace-pre { white-space: pre; }
+.whitespace-nowrap { white-space: nowrap; }
+
+.break-all { word-break: break-all; }
+.break-words { word-break: break-words; }
+
+.capitalize { text-transform: capitalize; }
+
+/* ============================================================
+   Component-Specific Styles
+   ============================================================ */
+
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--hs-surface-3);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ============================================================
+   Card & Panel Styles
+   ============================================================ */
+
+.hs-card {
+  background-color: var(--hs-surface-1);
+  border: 1px solid var(--hs-border-subtle);
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.hs-panel {
+  background-color: transparent;
+}
+
+/* ============================================================
+   Tab Styles
+   ============================================================ */
+
+.hs-tab-list {
+  display: flex;
+  border-bottom: 1px solid var(--hs-border-subtle);
+}
+
+.hs-tab {
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--vscode-tab-inactiveForeground, #cccccc);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.hs-tab:hover {
+  color: var(--vscode-foreground, #cccccc);
+  background-color: var(--vscode-list-hoverBackground, #2a2d2e);
+}
+
+.hs-tab.hs-tab-active {
+  color: var(--vscode-foreground, #ffffff);
+  border-bottom-color: var(--hs-primary);
+}
+
+/* ============================================================
+   Badge Styles
+   ============================================================ */
+
+.hs-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 9999px;
+  background-color: var(--vscode-badge-background, #4d4d4d);
+  color: var(--vscode-badge-foreground, #ffffff);
+}
+
+.hs-badge-success {
+  background-color: var(--hs-success-bg);
+  color: var(--hs-success);
+}
+
+.hs-badge-error {
+  background-color: var(--hs-error-bg);
+  color: var(--hs-error);
+}
+
+.hs-badge-warning {
+  background-color: var(--hs-warning-bg);
+  color: var(--hs-warning);
+}
+
+/* ============================================================
+   HTTP Method Badges
+   ============================================================ */
+
+.hs-method {
+  font-size: 0.625rem;
+  font-weight: 600;
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.hs-method-get { background-color: rgba(97, 175, 254, 0.2); color: var(--hs-method-get); }
+.hs-method-post { background-color: rgba(73, 204, 144, 0.2); color: var(--hs-method-post); }
+.hs-method-put { background-color: rgba(252, 161, 48, 0.2); color: var(--hs-method-put); }
+.hs-method-patch { background-color: rgba(226, 204, 93, 0.2); color: var(--hs-method-patch); }
+.hs-method-delete { background-color: rgba(249, 62, 62, 0.2); color: var(--hs-method-delete); }
+.hs-method-head { background-color: rgba(144, 19, 254, 0.2); color: var(--hs-method-head); }
+.hs-method-options { background-color: rgba(13, 110, 253, 0.2); color: var(--hs-method-options); }
+
+/* ============================================================
+   Status Indicators
+   ============================================================ */
+
+.hs-status-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+
+.hs-status-dot.success { background-color: var(--hs-success); }
+.hs-status-dot.error { background-color: var(--hs-error); }
+.hs-status-dot.warning { background-color: var(--hs-warning); }
+
+/* ============================================================
+   Empty State
+   ============================================================ */
+
+.hs-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.hs-empty-state-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.hs-empty-state-title {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.hs-empty-state-description {
+  font-size: 0.875rem;
+  opacity: 0.7;
+  max-width: 20rem;
+}
+
+/* ============================================================
+   Loading Spinner
+   ============================================================ */
+
+.hs-spinner {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--hs-surface-3);
+  border-top-color: var(--hs-primary);
+  border-radius: 50%;
+  animation: hs-spin 0.6s linear infinite;
+}
+
+@keyframes hs-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   VSCode Variable Fallbacks
+   ============================================================ */
+
+.bg-\[var\(--vscode-button-background\)\] {
+  background-color: var(--vscode-button-background, #0e639c);
+}
+
+.text-\[var\(--vscode-button-foreground\)\] {
+  color: var(--vscode-button-foreground, #ffffff);
+}
+
+.hover\:bg-\[var\(--vscode-button-hoverBackground\)\]:hover {
+  background-color: var(--vscode-button-hoverBackground, #1177bb);
+}
+
+.bg-\[var\(--vscode-button-secondaryBackground\)\] {
+  background-color: var(--vscode-button-secondaryBackground, #3c3c3c);
+}
+
+.text-\[var\(--vscode-button-secondaryForeground\)\] {
+  color: var(--vscode-button-secondaryForeground, #cccccc);
+}
+
+.hover\:bg-\[var\(--vscode-button-secondaryHoverBackground\)\]:hover {
+  background-color: var(--vscode-button-secondaryHoverBackground, #4c4c4c);
+}
+
+.bg-\[var\(--vscode-input-background\)\] {
+  background-color: var(--vscode-input-background, #3c3c3c);
+}
+
+.border-\[var\(--vscode-input-border\)\] {
+  border-color: var(--vscode-input-border, #3c3c3c);
+}
+
+.bg-\[var\(--vscode-list-activeSelectionBackground\)\] {
+  background-color: var(--vscode-list-activeSelectionBackground, #094771);
+}
+
+.border-\[var\(--vscode-textLink-foreground\)\] {
+  border-color: var(--vscode-textLink-foreground, #3794ff);
+}
+
+.bg-\[var\(--vscode-tab-inactiveBackground\)\] {
+  background-color: var(--vscode-tab-inactiveBackground, #2d2d2d);
+}
+
+.text-\[var\(--vscode-tab-inactiveForeground\)\] {
+  color: var(--vscode-tab-inactiveForeground, #cccccc);
+}
+
+.bg-\[var\(--vscode-tab-activeBackground\)\] {
+  background-color: var(--vscode-tab-activeBackground, #1e1e1e);
+}
+
+.text-\[var\(--vscode-tab-activeForeground\)\] {
+  color: var(--vscode-tab-activeForeground, #ffffff);
+}
+
+.border-\[var\(--vscode-widget-border\)\] {
+  border-color: var(--vscode-widget-border, #454545);
+}
+
+/* ============================================================
+   Main Layout Styles
+   ============================================================ */
+
+.hs-layout {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.hs-sidebar {
+  width: 15rem;
+  flex-shrink: 0;
+  border-right: 1px solid var(--hs-border-subtle);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.hs-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.hs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--hs-border-subtle);
+  background-color: var(--hs-surface-1);
+  flex-shrink: 0;
+}
+
+.hs-editor-section {
+  height: 50%;
+  min-height: 0;
+  overflow: auto;
+  border-bottom: 1px solid var(--hs-border-subtle);
+}
+
+.hs-response-section {
+  height: 50%;
+  min-height: 0;
+  overflow: auto;
+}
+
+.hs-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--vscode-foreground, #cccccc);
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.hs-empty-state-lg {
+  flex: 1;
+  min-height: 20rem;
+}
+
+/* ============================================================
+   Response Pane Styles
+   ============================================================ */
+
+.hs-response {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.hs-response-empty,
+.hs-response-error {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.hs-response-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--hs-border-subtle);
+  background-color: var(--hs-surface-1);
+  flex-shrink: 0;
+  gap: 1rem;
+}
+
+.hs-response-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+}
+
+.hs-response-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hs-status-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+}
+
+.hs-status-2xx { color: var(--hs-status-2xx); background: rgba(78, 201, 176, 0.2); }
+.hs-status-3xx { color: var(--hs-status-3xx); background: rgba(220, 220, 170, 0.2); }
+.hs-status-4xx { color: var(--hs-status-4xx); background: rgba(241, 76, 76, 0.2); }
+.hs-status-5xx { color: var(--hs-status-5xx); background: rgba(255, 107, 107, 0.2); }
+
+.hs-status-message {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.hs-response-metrics {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hs-metric {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  font-family: "SFMono-Regular", Consolas, monospace;
+}
+
+.hs-response-content {
+  flex: 1;
+  overflow: auto;
+}
+
+.hs-response-placeholder,
+.hs-error-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hs-error-icon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.hs-error-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--hs-error);
+  margin-bottom: 0.25rem;
+}
+
+.hs-error-message {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  max-width: 20rem;
+  text-align: center;
+}
+
+.hs-response-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.hs-format-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--hs-border-subtle);
+  background-color: var(--hs-surface-1);
+}
+
+.hs-toggle-btn {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--vscode-foreground, #cccccc);
+  opacity: 0.7;
+  transition: all 150ms ease;
+}
+
+.hs-toggle-btn:hover {
+  opacity: 1;
+  background-color: var(--hs-surface-2);
+}
+
+.hs-toggle-active {
+  background-color: var(--hs-surface-2);
+  opacity: 1;
+}
+
+.hs-body-content {
+  flex: 1;
+  overflow: auto;
+}
+
+.hs-code-block {
+  padding: 0.75rem;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-all;
+  margin: 0;
+}
+
+.hs-syntax-wrapper {
+  padding: 0.75rem;
+}
+
+.hs-binary-content {
+  padding: 0.75rem;
+}
+
+.hs-content-type-label {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  margin-bottom: 0.5rem;
+}
+
+.hs-headers-view {
+  padding: 0.75rem;
+}
+
+.hs-headers-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.hs-headers-table thead tr {
+  border-bottom: 1px solid var(--hs-border-default);
+}
+
+.hs-headers-table th {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  font-weight: 500;
+  font-size: 0.75rem;
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.hs-headers-table tbody tr {
+  border-bottom: 1px solid var(--hs-border-subtle);
+}
+
+.hs-headers-table tbody tr:hover {
+  background-color: var(--hs-surface-1);
+}
+
+.hs-header-key {
+  padding: 0.5rem 0.75rem;
+  font-weight: 500;
+  color: var(--vscode-textLink-foreground, #3794ff);
+}
+
+.hs-header-value {
+  padding: 0.5rem 0.75rem;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.75rem;
+  word-break: break-all;
+}
+
+/* ============================================================
+   Syntax Highlighter Styles
+   ============================================================ */
+
+pre {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.875rem;
+}
+
+.syntax-highlighter {
+  margin: 0;
+  padding: 0;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* JSON Syntax Highlighting */
+.syntax-highlighter.json .string {
+  color: #ce9178;
+}
+
+.syntax-highlighter.json .number {
+  color: #b5cea8;
+}
+
+.syntax-highlighter.json .boolean {
+  color: #569cd6;
+}
+
+.syntax-highlighter.json .key {
+  color: #9cdcfe;
+}
+
+/* XML/HTML Syntax Highlighting */
+.syntax-highlighter.xml .tag,
+.syntax-highlighter.html .tag {
+  color: #569cd6;
+}
+
+.syntax-highlighter.xml .attr,
+.syntax-highlighter.html .attr {
+  color: #9cdcfe;
+}
+
+.syntax-highlighter.xml .string,
+.syntax-highlighter.html .string {
+  color: #ce9178;
+}
+
+.syntax-highlighter.xml .comment,
+.syntax-highlighter.html .comment {
+  color: #6a9955;
+  font-style: italic;
+}
+
+/* ============================================================
+   Resizable Splitter Styles
+   ============================================================ */
+
+.hs-splitter {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hs-splitter-horizontal {
+  flex-direction: row;
+}
+
+.hs-splitter-vertical {
+  flex-direction: column;
+}
+
+.hs-splitter-panel {
+  overflow: auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.hs-splitter-panel-second {
+  flex: 1;
+}
+
+/* Vertical handle (for horizontal splitter) */
+.hs-splitter-handle-vertical {
+  width: 6px;
+  cursor: col-resize;
+  background-color: transparent;
+  transition: background-color 150ms ease;
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hs-splitter-handle-vertical:hover,
+.hs-splitter-handle-active.hs-splitter-handle-vertical {
+  background-color: var(--hs-primary-light);
+}
+
+.hs-splitter-handle-vertical .hs-splitter-handle-line {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.hs-splitter-handle-vertical:hover .hs-splitter-handle-line,
+.hs-splitter-handle-active.hs-splitter-handle-vertical .hs-splitter-handle-line {
+  opacity: 1;
+}
+
+.hs-splitter-handle-vertical .hs-splitter-handle-line span {
+  width: 3px;
+  height: 3px;
+  background-color: var(--hs-primary);
+  border-radius: 50%;
+}
+
+/* Horizontal handle (for vertical splitter) */
+.hs-splitter-handle-horizontal {
+  height: 6px;
+  cursor: row-resize;
+  background-color: transparent;
+  transition: background-color 150ms ease;
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hs-splitter-handle-horizontal:hover,
+.hs-splitter-handle-active.hs-splitter-handle-horizontal {
+  background-color: var(--hs-primary-light);
+}
+
+.hs-splitter-handle-horizontal .hs-splitter-handle-line {
+  display: flex;
+  flex-direction: row;
+  gap: 3px;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.hs-splitter-handle-horizontal:hover .hs-splitter-handle-line,
+.hs-splitter-handle-active.hs-splitter-handle-horizontal .hs-splitter-handle-line {
+  opacity: 1;
+}
+
+.hs-splitter-handle-horizontal .hs-splitter-handle-line span {
+  width: 3px;
+  height: 3px;
+  background-color: var(--hs-primary);
+  border-radius: 50%;
+}
+
+/* Active state */
+.hs-splitter-handle-active {
+  background-color: var(--hs-primary-light) !important;
+}
+
+.hs-splitter-handle-active .hs-splitter-handle-line {
+  opacity: 1 !important;
+}
+
+/* ============================================================
+   Keyboard Shortcuts Help
+   ============================================================ */
+
+.hs-shortcuts-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.375rem;
+  font-size: 0.625rem;
+  font-weight: 500;
+  border-radius: 0.25rem;
+  background-color: var(--hs-surface-2);
+  color: var(--vscode-foreground);
+  border: 1px solid var(--hs-border-subtle);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  gap: 0.125rem;
+}
+
+.hs-shortcuts-badge kbd {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* ============================================================
+   Response Actions Toolbar
+   ============================================================ */
+
+.hs-response-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  background-color: var(--hs-surface-1);
+  border-radius: 0.25rem;
+}
+
+.hs-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  border-radius: 0.25rem;
+  background-color: transparent;
+  color: var(--vscode-foreground);
+  opacity: 0.7;
+  transition: all 150ms ease;
+}
+
+.hs-action-btn:hover {
+  opacity: 1;
+  background-color: var(--hs-surface-2);
+}
+
+.hs-action-btn:active {
+  transform: translateY(1px);
+}
+
+.hs-action-btn hs-shortcuts-badge {
+  margin-left: 0.25rem;
+}
+
+/* ============================================================
+   Quick History Navigation
+   ============================================================ */
+
+.hs-history-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.hs-history-nav-btn {
+  width: 1.75rem;
+  height: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.25rem;
+  background-color: transparent;
+  color: var(--vscode-foreground);
+  opacity: 0.7;
+  transition: all 150ms ease;
+}
+
+.hs-history-nav-btn:hover:not(:disabled) {
+  opacity: 1;
+  background-color: var(--hs-surface-2);
+}
+
+.hs-history-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   Request Templates
+   ============================================================ */
+
+.hs-templates-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--vscode-sideBar-background);
+  border-right: 1px solid var(--hs-border-subtle);
+}
+
+.hs-templates-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--hs-border-subtle);
+}
+
+.hs-templates-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+.hs-template-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 0.375rem;
+  background-color: transparent;
+  text-align: left;
+  transition: all 150ms ease;
+  margin-bottom: 0.25rem;
+}
+
+.hs-template-item:hover {
+  background-color: var(--vscode-list-hoverBackground);
+}
+
+.hs-template-item:active {
+  transform: scale(0.98);
+}
+
+.hs-template-method {
+  flex-shrink: 0;
+}
+
+.hs-template-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.hs-template-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 0.125rem;
+}
+
+.hs-template-description {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ============================================================
+   Quick Actions Panel
+   ============================================================ */
+
+.hs-quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.5rem;
+  background-color: var(--hs-surface-1);
+  border-radius: 0.375rem;
+}
+
+.hs-quick-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.625rem;
+  font-size: 0.75rem;
+  border-radius: 0.25rem;
+  background-color: transparent;
+  color: var(--vscode-foreground);
+  opacity: 0.8;
+  transition: all 150ms ease;
+  border: 1px solid var(--hs-border-subtle);
+}
+
+.hs-quick-action-btn:hover {
+  opacity: 1;
+  background-color: var(--hs-surface-2);
+  border-color: var(--hs-border-default);
+}
+
+.hs-quick-action-btn.primary {
+  background-color: var(--hs-primary);
+  color: white;
+  border-color: var(--hs-primary);
+}
+
+.hs-quick-action-btn.primary:hover {
+  background-color: var(--hs-primary-hover);
+  border-color: var(--hs-primary-hover);
+}
+
+/* ============================================================
+   Empty State Enhancements
+   ============================================================ */
+
+.hs-empty-state-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.hs-empty-state-template-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  border-radius: 0.375rem;
+  background-color: var(--hs-surface-2);
+  color: var(--vscode-foreground);
+  border: 1px solid var(--hs-border-subtle);
+  opacity: 0.8;
+  transition: all 150ms ease;
+}
+
+.hs-empty-state-template-btn:hover {
+  opacity: 1;
+  background-color: var(--hs-surface-3);
+  border-color: var(--hs-border-default);
+  transform: translateY(-1px);
+}
+
+.hs-empty-state-template-btn .hs-method {
+  margin: 0;
+}

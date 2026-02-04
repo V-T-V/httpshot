@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run build:*)",
+      "Bash(npm run compile:*)",
+      "Bash(npm run dev:*)",
+      "mcp__web-search-prime__webSearchPrime",
+      "mcp__zread__read_file",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(echo:*)",
+      "Bash(curl:*)",
+      "Bash(vsce package:*)",
+      "Bash(vsce publish:*)",
+      "Bash(dir:*)",
+      "mcp__zai-mcp-server__extract_text_from_screenshot",
+      "Bash(powershell:*)",
+      "Bash(npx vsce package:*)",
+      "Bash(npm run webview:build:*)",
+      "Bash(npm version:*)",
+      "Bash(npx vsce ls:*)",
+      "Bash(tar:*)",
+      "mcp__zread__search_doc",
+      "Bash(npm run package:*)",
+      "mcp__zread__get_repo_structure",
+      "Bash(unzip:*)",
+      "Bash(ls:*)"
+    ]
+  }
+}

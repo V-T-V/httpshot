@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background gradient -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#007acc;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#005a9e;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="boltGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffd700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ffaa00;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded background -->
+  <rect width="128" height="128" rx="24" fill="url(#bgGradient)"/>
+
+  <!-- HTTP text -->
+  <text x="64" y="45" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle">HTTP</text>
+
+  <!-- Lightning bolt -->
+  <path d="M 70 55 L 50 75 L 62 75 L 55 95 L 82 65 L 68 65 Z" fill="url(#boltGradient)" stroke="#ffffff" stroke-width="2"/>
+
+  <!-- Gear teeth (bottom decoration) -->
+  <g fill="#ffffff" opacity="0.3">
+    <circle cx="64" cy="112" r="4"/>
+    <circle cx="48" cy="108" r="3"/>
+    <circle cx="80" cy="108" r="3"/>
+  </g>
+</svg>

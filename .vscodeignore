@@ -1,0 +1,28 @@
+.vscode/**
+.vscode-test**/
+src/**
+.gitignore**
+.eslintrc.json**
+**/tsconfig.json
+**/.eslintrc.json
+**/*.map
+**/*.ts
+.webview-store/**
+webview/node_modules/**
+# webview/dist/** - Keep dist for packaging
+.git/**
+.DS_Store**
+webview/src/**
+webview/package.json
+webview/vite.config.ts
+webview/tsconfig.json
+webview/index.html
+# Temp files
+temp_vsix/**
+temp.zip
+*.vsix
+# Dev docs
+GEMINI.md
+PLUGIN_PLAN.md
+vsc-extension-quickstart.md
+.claude/**

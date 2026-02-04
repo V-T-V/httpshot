@@ -1,0 +1,229 @@
+{
+  "name": "httpshot",
+  "displayName": "HttpShot",
+  "description": "A lightweight, full-featured HTTP client for VS Code. Send HTTP requests, manage collections, organize environments, and view responses with syntax highlighting. Perfect API testing companion with no external dependencies.",
+  "version": "0.7.9",
+  "icon": "resources/icon.png",
+  "publisher": "httpshot",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "http",
+    "rest",
+    "api",
+    "client",
+    "postman",
+    "thunder-client",
+    "graphql",
+    "request",
+    "webhook",
+    "testing",
+    "debug"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "out/extension/index.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "httpClient.open",
+        "title": "Open HttpShot",
+        "category": "HttpShot"
+      },
+      {
+        "command": "httpClient.sendRequest",
+        "title": "Send HTTP Request",
+        "category": "HttpShot"
+      },
+      {
+        "command": "httpClient.reloadWebview",
+        "title": "Reload HttpShot Webview",
+        "category": "HttpShot"
+      },
+      {
+        "command": "httpClient.newCollection",
+        "title": "New Collection",
+        "category": "HttpShot",
+        "icon": "$(add)"
+      },
+      {
+        "command": "httpClient.refreshCollections",
+        "title": "Refresh Collections",
+        "category": "HttpShot",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "httpClient.deleteCollection",
+        "title": "Delete Collection",
+        "category": "HttpShot"
+      },
+      {
+        "command": "httpClient.renameCollection",
+        "title": "Rename Collection",
+        "category": "HttpShot"
+      },
+      {
+        "command": "httpClient.duplicateCollection",
+        "title": "Duplicate Collection",
+        "category": "HttpShot"
+      },
+      {
+        "command": "httpClient.newFolder",
+        "title": "New Folder",
+        "category": "HttpShot"
+      },
+      {
+        "command": "httpClient.newRequest",
+        "title": "New Request",
+        "category": "HttpShot",
+        "icon": "$(add)"
+      },
+      {
+        "command": "httpClient.deleteRequest",
+        "title": "Delete Request",
+        "category": "HttpShot"
+      },
+      {
+        "command": "httpClient.duplicateRequest",
+        "title": "Duplicate Request",
+        "category": "HttpShot"
+      },
+      {
+        "command": "httpClient.newEnvironment",
+        "title": "New Environment",
+        "category": "HttpShot",
+        "icon": "$(add)"
+      },
+      {
+        "command": "httpClient.refreshEnvironments",
+        "title": "Refresh Environments",
+        "category": "HttpShot",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "httpClient.deleteEnvironment",
+        "title": "Delete Environment",
+        "category": "HttpShot"
+      },
+      {
+        "command": "httpClient.renameEnvironment",
+        "title": "Rename Environment",
+        "category": "HttpShot"
+      },
+      {
+        "command": "httpClient.setActiveEnvironment",
+        "title": "Set as Active Environment",
+        "category": "HttpShot"
+      },
+      {
+        "command": "httpClient.refreshHistory",
+        "title": "Refresh History",
+        "category": "HttpShot",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "httpClient.clearHistory",
+        "title": "Clear History",
+        "category": "HttpShot"
+      },
+      {
+        "command": "httpClient.deleteHistoryEntry",
+        "title": "Delete History Entry",
+        "category": "HttpShot"
+      },
+      {
+        "command": "httpClient.replayRequest",
+        "title": "Replay Request",
+        "category": "HttpShot"
+      },
+      {
+        "command": "httpClient.openRequest",
+        "title": "Open Request in Editor",
+        "category": "HttpShot"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "httpClientContainer",
+          "title": "HttpShot",
+          "icon": "resources/activitybar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "httpClientContainer": [
+        {
+          "id": "httpClientCollections",
+          "name": "Collections",
+          "type": "webview"
+        },
+        {
+          "id": "httpClientEnvironments",
+          "name": "Environments",
+          "type": "webview"
+        },
+        {
+          "id": "httpClientHistory",
+          "name": "History",
+          "type": "webview"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./ && cpy resources/**/* out/",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "webview:build": "cd webview && npm run build",
+    "webview:dev": "cd webview && npm run dev",
+    "webview:install": "cd webview && npm install",
+    "bump:version": "node scripts/bump-version.js",
+    "build": "npm run webview:build && npm run compile",
+    "package": "npm run bump:version && npm run build && vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "@typescript-eslint/parser": "^6.19.0",
+    "cpy-cli": "^6.0.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "undici": "^6.6.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ModeYapu/httpshot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ModeYapu/httpshot/issues"
+  },
+  "homepage": "https://github.com/ModeYapu/httpshot#readme",
+  "badges": [
+    {
+      "url": "https://img.shields.io/badge/version-0.7.6-blue",
+      "href": "https://github.com/ModeYapu/httpshot/releases",
+      "description": "Version"
+    },
+    {
+      "url": "https://img.shields.io/badge/license-MIT-green",
+      "href": "https://github.com/ModeYapu/httpshot/blob/main/LICENSE",
+      "description": "License"
+    },
+    {
+      "url": "https://img.shields.io/badge/Vscode-1.85.0+-brightgreen",
+      "href": "https://code.visualstudio.com/",
+      "description": "VS Code"
+    }
+  ]
+}
